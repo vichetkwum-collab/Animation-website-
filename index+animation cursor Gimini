@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Custom Cursor</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #121212;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+            /* Hide the default cursor */
+            cursor: none; 
+        }
+
+        /* The core dot */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none; /* Prevents cursor from blocking clicks */
+        }
+
+        /* The trailing outer circle */
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9998;
+            pointer-events: none;
+            /* Smoothly transitions size and background changes */
+            transition: transform 0.1s ease-out, background-color 0.3s, border-color 0.3s;
+        }
+
+        /* Hover effect style */
+        .cursor-hover {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #ff007f;
+        }
+
+        /* Demo Button */
+        .hover-target {
+            padding: 15px 30px;
+            font-size: 18px;
+            color: white;
+            background: transparent;
+            border: 2px solid white;
+            border-radius: 5px;
+            cursor: none; /* Keep default cursor hidden */
+            transition: 0.3s;
+        }
+
+        .hover-target:hover {
+            background: white;
+            color: #121212;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="hover-target">Hover Over Me</button>
+
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <script>
+        const cursorDot = document.querySelector("[data-cursor-dot]");
+        const cursorOutline = document.querySelector("[data-cursor-outline]");
+        const hoverTarget = document.querySelector(".hover-target");
+
+        // 1. Move the cursor with the mouse
+        window.addEventListener("mousemove", (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Instantly move the inner dot
+            cursorDot.style.left = ${posX}px;
+            cursorDot.style.top = ${posY}px;
+
+            // Move the outer outline (smoothness handled by CSS transition)
+            cursorOutline.style.left = ${posX}px;
+            cursorOutline.style.top = ${posY}px;
+        });
+
+        // 2. Add animation class on hover
+        hoverTarget.addEventListener("mouseenter", () => {
+            cursorOutline.classList.add("cursor-hover");
+        });
+
+        hoverTarget.addEventListener("mouseleave", () => {
+            cursorOutline.classList.remove("cursor-hover");
+        });
+    </script>
+</body>
+</html>
